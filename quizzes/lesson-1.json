@@ -1,0 +1,23 @@
+{
+  "lesson": "lesson-1",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which type of agent maintains an internal model of the world?",
+      "options": ["Simple reflex agent", "Model-based agent", "Utility-based agent", "Learning agent"],
+      "answer": "Model-based agent"
+    },
+    {
+      "id": "q2",
+      "question": "What is a key characteristic of AI agents?",
+      "options": ["They require constant human input", "They operate autonomously", "They only work offline", "They cannot learn"],
+      "answer": "They operate autonomously"
+    },
+    {
+      "id": "q3",
+      "question": "Which agent type maximizes a utility function?",
+      "options": ["Goal-based agent", "Utility-based agent", "Simple reflex agent", "Reactive agent"],
+      "answer": "Utility-based agent"
+    }
+  ]
+}

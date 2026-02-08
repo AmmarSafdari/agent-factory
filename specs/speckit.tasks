@@ -1,0 +1,23 @@
+# Agent Factory — Task Breakdown
+
+## Phase 1 (Current)
+- [x] Create project structure
+- [x] Write requirements.txt
+- [x] Create placeholder content (2 modules, 2 lessons each)
+- [x] Create sample quiz JSON files
+- [x] Implement db.py (SQLite setup)
+- [x] Implement models.py (Pydantic schemas)
+- [x] Implement content router
+- [x] Implement quiz router
+- [x] Implement progress router
+- [x] Implement dashboard router
+- [x] Implement main.py (FastAPI app)
+- [x] Write skill prompt files
+- [x] Write spec artifacts
+
+## Phase 2 (Future)
+- [ ] Add authentication (API keys or OAuth)
+- [ ] Add more course content
+- [ ] Add spaced repetition for quizzes
+- [ ] Add LLM-powered features (tutoring, feedback)
+- [ ] Deploy to cloud hosting

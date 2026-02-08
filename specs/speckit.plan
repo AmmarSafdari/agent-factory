@@ -1,0 +1,20 @@
+# Agent Factory — Architecture Plan
+
+## Stack
+- **Framework**: FastAPI
+- **Database**: SQLite via aiosqlite
+- **Content**: Static markdown files organized by module
+- **Quizzes**: Static JSON files with questions, options, and answers
+
+## Architecture
+- FastAPI app with four routers: content, quiz, progress, dashboard
+- Content and quiz data read from disk (no database)
+- Progress stored in SQLite with (user, lesson) composite primary key
+- Database initialized on app startup via lifespan handler
+- CORS middleware allows all origins for ChatGPT Actions compatibility
+
+## Data Flow
+1. ChatGPT reads skill prompt -> knows which endpoint to call
+2. ChatGPT calls Agent Factory API
+3. API reads static files or SQLite and returns JSON/markdown
+4. ChatGPT presents result to user

@@ -1,0 +1,300 @@
+openapi: "3.1.0"
+info:
+  title: Agent Factory — Course Companion
+  description: >
+    AI agent education platform. Zero-backend-LLM deterministic core
+    with optional hybrid intelligence features.
+  version: "1.0.0"
+servers:
+  - url: http://localhost:8001
+    description: Local development
+
+paths:
+  /content/modules:
+    get:
+      operationId: listModules
+      summary: List all course modules
+      responses:
+        "200":
+          description: Array of modules with slug, title, order, description, lessons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ModuleInfo"
+
+  /content/{module}/{lesson}:
+    get:
+      operationId: getLesson
+      summary: Get lesson content as markdown
+      parameters:
+        - name: module
+          in: path
+          required: true
+          schema: { type: string }
+        - name: lesson
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Lesson content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LessonContent"
+
+  /quiz/{lesson}:
+    get:
+      operationId: getQuiz
+      summary: Get quiz questions for a lesson
+      parameters:
+        - name: lesson
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Array of quiz questions (no answers)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/QuizQuestion"
+
+  /quiz/{lesson}/submit:
+    post:
+      operationId: submitQuiz
+      summary: Submit quiz answers and get graded result
+      parameters:
+        - name: lesson
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuizSubmission"
+      responses:
+        "200":
+          description: Quiz result with score and details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuizResult"
+
+  /progress:
+    get:
+      operationId: getProgress
+      summary: Get all progress entries for a user
+      parameters:
+        - name: user
+          in: query
+          schema: { type: string, default: "default" }
+      responses:
+        "200":
+          description: Array of progress entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProgressEntry"
+
+  /progress/{lesson}:
+    post:
+      operationId: updateProgress
+      summary: Update progress for a lesson
+      parameters:
+        - name: lesson
+          in: path
+          required: true
+          schema: { type: string }
+        - name: user
+          in: query
+          schema: { type: string, default: "default" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProgressUpdate"
+      responses:
+        "200":
+          description: Updated progress entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProgressEntry"
+
+  /dashboard:
+    get:
+      operationId: getDashboard
+      summary: Get markdown-formatted dashboard
+      parameters:
+        - name: user
+          in: query
+          schema: { type: string, default: "default" }
+      responses:
+        "200":
+          description: Markdown text dashboard
+          content:
+            text/plain:
+              schema: { type: string }
+
+  /premium/adaptive-path:
+    post:
+      operationId: getAdaptivePath
+      summary: Get AI-generated personalized learning path
+      parameters:
+        - name: user
+          in: query
+          schema: { type: string, default: "default" }
+      responses:
+        "200":
+          description: Ordered learning path with reasons
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdaptivePathResponse"
+
+  /premium/assessment:
+    post:
+      operationId: submitAssessment
+      summary: Submit free-text answer for AI grading
+      parameters:
+        - name: user
+          in: query
+          schema: { type: string, default: "default" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssessmentRequest"
+      responses:
+        "200":
+          description: Grade and feedback
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssessmentResponse"
+
+  /premium/usage:
+    get:
+      operationId: getUsage
+      summary: Get token and cost usage breakdown
+      parameters:
+        - name: user
+          in: query
+          schema: { type: string, default: "default" }
+      responses:
+        "200":
+          description: Usage stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsageResponse"
+
+components:
+  schemas:
+    ModuleInfo:
+      type: object
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        order: { type: integer }
+        description: { type: string }
+        lessons: { type: array, items: { type: string } }
+
+    LessonContent:
+      type: object
+      properties:
+        module: { type: string }
+        lesson: { type: string }
+        content: { type: string }
+
+    QuizQuestion:
+      type: object
+      properties:
+        id: { type: string }
+        question: { type: string }
+        options: { type: array, items: { type: string } }
+
+    QuizSubmission:
+      type: object
+      properties:
+        answers:
+          type: object
+          additionalProperties: { type: string }
+
+    QuizResult:
+      type: object
+      properties:
+        lesson: { type: string }
+        total: { type: integer }
+        correct: { type: integer }
+        score: { type: number }
+        details: { type: array, items: { type: object } }
+
+    ProgressEntry:
+      type: object
+      properties:
+        lesson: { type: string }
+        completed: { type: boolean }
+        score: { type: number, nullable: true }
+        updated_at: { type: string, nullable: true }
+
+    ProgressUpdate:
+      type: object
+      properties:
+        completed: { type: boolean, default: true }
+        score: { type: number, nullable: true }
+
+    AssessmentRequest:
+      type: object
+      required: [lesson, question, answer]
+      properties:
+        lesson: { type: string }
+        question: { type: string }
+        answer: { type: string }
+
+    AdaptivePathResponse:
+      type: object
+      properties:
+        path:
+          type: array
+          items:
+            type: object
+            properties:
+              module: { type: string }
+              lesson: { type: string }
+              reason: { type: string }
+        tokens_used: { type: integer }
+
+    AssessmentResponse:
+      type: object
+      properties:
+        grade: { type: integer }
+        feedback: { type: string }
+        tokens_used: { type: integer }
+
+    UsageResponse:
+      type: object
+      properties:
+        total_requests: { type: integer }
+        total_tokens: { type: integer }
+        total_cost_usd: { type: number }
+        breakdown:
+          type: array
+          items:
+            type: object
+            properties:
+              route: { type: string }
+              requests: { type: integer }
+              tokens: { type: integer }
+              cost_usd: { type: number }

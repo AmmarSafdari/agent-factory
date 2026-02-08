@@ -1,0 +1,23 @@
+{
+  "lesson": "lesson-2",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What are the three steps in the Sense-Think-Act loop?",
+      "options": ["Input-Process-Output", "Sense-Think-Act", "Read-Eval-Print", "Fetch-Decode-Execute"],
+      "answer": "Sense-Think-Act"
+    },
+    {
+      "id": "q2",
+      "question": "Which architecture combines reactive and deliberative layers?",
+      "options": ["Reactive", "Deliberative", "Hybrid", "Monolithic"],
+      "answer": "Hybrid"
+    },
+    {
+      "id": "q3",
+      "question": "When should you lean toward a reactive architecture?",
+      "options": ["When complex planning is needed", "When there are real-time constraints", "When the agent needs memory", "When accuracy is more important than speed"],
+      "answer": "When there are real-time constraints"
+    }
+  ]
+}

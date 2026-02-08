@@ -1,0 +1,19 @@
+# Agent Factory — Requirements Specification
+
+## Purpose
+A course platform that teaches users how to build AI agents. The backend serves static content, rule-based quizzes, and tracks progress. ChatGPT connects via Actions using skill prompt files. No LLM calls on the backend.
+
+## Functional Requirements
+
+1. **Content Delivery**: Serve course modules and lessons as markdown.
+2. **Quizzes**: Serve multiple-choice quizzes and grade submissions deterministically.
+3. **Progress Tracking**: Persist per-user, per-lesson completion status and quiz scores.
+4. **Dashboard**: Provide a markdown-formatted summary of user progress.
+5. **Skill Prompts**: Provide `.skill.md` files that instruct ChatGPT how to call each API group.
+
+## Non-Functional Requirements
+
+- SQLite for persistence (no external database)
+- No authentication in Phase 1 (user identified by query param)
+- All content is static files on disk (markdown + JSON)
+- CORS enabled for all origins
